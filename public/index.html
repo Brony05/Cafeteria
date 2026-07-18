@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cafetería Universitaria</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>☕ Cafetería Universitaria</h1>
+        
+        <!-- Panel de resumen -->
+        <div class="panel-resumen">
+            <div class="stat-card">
+                <h3>Total Pedidos Hoy</h3>
+                <p id="totalPedidos">0</p>
+            </div>
+            <div class="stat-card">
+                <h3>Total Ventas</h3>
+                <p id="totalVentas">$0.00</p>
+            </div>
+        </div>
+        
+        <!-- Pestañas -->
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="pedidos">📋 Pedidos</button>
+            <button class="tab-btn" data-tab="estudiantes">👨‍🎓 Estudiantes</button>
+            <button class="tab-btn" data-tab="productos">📦 Productos</button>
+            <button class="tab-btn" data-tab="reportes">📊 Reportes</button>
+        </div>
+        
+        <!-- Contenido de pestañas -->
+        <div id="tabPedidos" class="tab-content active">
+            <h2>Pedidos Activos</h2>
+            <div id="listaPedidos"></div>
+            <hr>
+            <h3>Nuevo Pedido</h3>
+            <form id="formPedido">
+                <select id="selectEstudiante" required>
+                    <option value="">Selecciona Estudiante</option>
+                </select>
+                <select id="selectProducto" required>
+                    <option value="">Selecciona Producto</option>
+                </select>
+                <input type="number" id="cantidadPedido" placeholder="Cantidad" min="1" required>
+                <button type="submit">Crear Pedido</button>
+            </form>
+        </div>
+        
+        <div id="tabEstudiantes" class="tab-content">
+            <h2>Estudiantes</h2>
+            <div id="listaEstudiantes"></div>
+            <hr>
+            <h3>Nuevo Estudiante</h3>
+            <form id="formEstudiante">
+                <input type="text" id="nombreEstudiante" placeholder="Nombre" required>
+                <input type="text" id="carreraEstudiante" placeholder="Carrera" required>
+                <input type="email" id="correoEstudiante" placeholder="Correo">
+                <button type="submit">Agregar Estudiante</button>
+            </form>
+        </div>
+        
+        <div id="tabProductos" class="tab-content">
+            <h2>Productos</h2>
+            <div id="listaProductos"></div>
+            <hr>
+            <h3>Nuevo Producto</h3>
+            <form id="formProducto">
+                <input type="text" id="nombreProducto" placeholder="Nombre" required>
+                <input type="number" id="precioProducto" placeholder="Precio" min="0" step="0.01" required>
+                <input type="text" id="descripcionProducto" placeholder="Descripción">
+                <button type="submit">Agregar Producto</button>
+            </form>
+        </div>
+        
+        <div id="tabReportes" class="tab-content">
+            <h2>Reportes</h2>
+            <div class="reporte-buttons">
+                <button onclick="cargarReporteDia()">📊 Reporte del Día</button>
+                <button onclick="cargarTopProductos()">🏆 Productos más Vendidos</button>
+            </div>
+            <div id="reporteResultado"></div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
